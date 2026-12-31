@@ -24,7 +24,6 @@ const tasks: { name: string; run: () => Promise<void> }[] = [
       if (!(await writeJson(exchangeRates, currencyFilePath))) {
         throw new Error(`Could not write ${currencyFilePath}`);
       }
-      console.log(`${key} saved: ${exchangeRate}`);
     }
   }
 ];
