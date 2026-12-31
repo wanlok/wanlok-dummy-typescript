@@ -56,3 +56,9 @@ Current implementations: `capitalWebPageTask`, `centralfieldWebPageTask`, `jumbo
 ## Code Style
 
 Prettier is configured (`.prettierrc`): 2-space indent, no trailing commas, 120-char line width.
+
+- Use arrow functions for all functions, including object methods. Do not use the `function` keyword or method shorthand.
+- Do not put `export default` on a separate line. Use named exports (`export const getJson = () => {}`) and named imports. Config files that require a default export use it inline (`export default defineConfig({...})`).
+- Always use `{ }` for `if` / `else` bodies, `switch` cases, loops (`for`, `while`, `do`) and other block structures, even when there is only one line.
+- Do not use the `? :` ternary shorthand. Use `if` blocks instead.
+- Do not add excessive comments. Comment only what the code cannot say for itself.
