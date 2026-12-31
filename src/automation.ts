@@ -1,30 +1,11 @@
-import { getDateSlotKey } from "./utils/getDateSlotKey";
-import { getExchangeRate } from "./utils/getExchangeRate";
-import { getJsonFile } from "./utils/getJsonFile";
-import { writeJson } from "./utils/writeJson";
+import { saveExchangeRateToJson } from "./utils/saveExchangeRateToJson";
 
-const currencyFilePath = "/Users/wanlok/Files/Projects/a/currency.json";
+const directoryPath = "/Users/wanlok/Files/Projects/a";
 
 const tasks: { name: string; run: () => Promise<void> }[] = [
   {
     name: "AUD to HKD",
-    run: async () => {
-      let exchangeRates = await getJsonFile<Record<string, number>>(currencyFilePath);
-      if (exchangeRates === null) {
-        exchangeRates = {};
-      }
-
-      const key = getDateSlotKey(new Date());
-      const exchangeRate = await getExchangeRate("AUD", "HKD");
-      if (exchangeRate === null) {
-        throw new Error("No exchange rate, nothing saved");
-      }
-
-      exchangeRates[key] = exchangeRate;
-      if (!(await writeJson(exchangeRates, currencyFilePath))) {
-        throw new Error(`Could not write ${currencyFilePath}`);
-      }
-    }
+    run: () => saveExchangeRateToJson("AUD", "HKD", `${directoryPath}/aud_to_hkd.json`)
   }
 ];
 
