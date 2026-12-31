@@ -3,27 +3,23 @@ import { deleteMacOSMetadataFiles } from "./utils/deleteMacOSMetadataFiles";
 import { readJsonAndGetWebPageContent } from "./utils/readJsonAndGetWebPageContent";
 import { getWebPageContent } from "./utils/getWebPageContent";
 import { listMacOSMetadataFiles } from "./utils/listMacOSMetadataFiles";
-import { keyFactsSheet } from "./task/keyFactsSheet";
 
 const main = async () => {
-  // const inputs = process.argv.slice(2);
-  // if (inputs.length > 1) {
-  //   if (inputs[0] === "list") {
-  //     listMacOSMetadataFiles(inputs);
-  //   } else if (inputs[0] === "delete") {
-  //     await deleteMacOSMetadataFiles(inputs);
-  //   } else if (inputs[0] === "fx") {
-  //     currencyTask.getExchangeRates(inputs);
-  //   } else {
-  //     await readJsonAndGetWebPageContent(inputs);
-  //   }
-  // } else if (inputs.length > 0) {
-  //   const content = await getWebPageContent(inputs as [string]);
-  //   console.log(content);
-  // }
-  // Usage
-
-  keyFactsSheet();
+  const inputs = process.argv.slice(2);
+  if (inputs.length > 1) {
+    if (inputs[0] === "list") {
+      listMacOSMetadataFiles(inputs);
+    } else if (inputs[0] === "delete") {
+      await deleteMacOSMetadataFiles(inputs);
+    } else if (inputs[0] === "fx") {
+      currencyTask.getExchangeRates(inputs);
+    } else {
+      await readJsonAndGetWebPageContent(inputs);
+    }
+  } else if (inputs.length > 0) {
+    const content = await getWebPageContent(inputs as [string]);
+    console.log(content);
+  }
 };
 
 main();
